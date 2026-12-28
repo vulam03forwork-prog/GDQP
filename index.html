@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trắc nghiệm Giáo dục quốc phòng - an ninh</title>
+<meta name="claude:search" content="Trang ôn trắc nghiệm Giáo dục quốc phòng - an ninh gồm Bài 1, Bài 2 và Bài 3. Đáp án được đảo mỗi lượt, chọn là biết đúng sai, có điểm và làm lại câu sai.">
+<style>
+:root{--bg:#eef1ea;--card:#fff;--ink:#1f2a1e;--line:#c9d1c1;--main:#3f5c35;--ok:#1d7a3e;--okbg:#def3e3;--no:#b3261e;--nobg:#fbe3e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151a13;--card:#20271d;--ink:#e8ede3;--line:#3b4635;--main:#a9c58f;--ok:#7ddc9b;--okbg:#1b3a27;--no:#ff9d94;--nobg:#452320;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151a13;--card:#20271d;--ink:#e8ede3;--line:#3b4635;--main:#a9c58f;--ok:#7ddc9b;--okbg:#1b3a27;--no:#ff9d94;--nobg:#452320;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.4rem;color:var(--main);line-height:1.3}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--main)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;border-bottom:2px solid var(--main);z-index:2}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.row button[aria-pressed=true]{background:var(--main);color:var(--bg)}
+section{background:var(--card);border-radius:10px;padding:14px;margin:14px 0}
+section p{margin:0 0 10px;font-weight:600}
+section button{display:block;width:100%;text-align:left;margin-top:8px}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+button.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+button:disabled{cursor:default}
+</style>
+</head>
+<body>
+<main>
+<h1>Trắc nghiệm Giáo dục quốc phòng - an ninh</h1>
+<div class="bar">
+<div class="row" id="tabs"><button data-s="1">Bài 1</button><button data-s="2">Bài 2</button><button data-s="3">Bài 3</button><button data-s="0">Tất cả</button></div>
+<div id="score" aria-live="polite"></div>
+</div>
+<div class="row"><button id="redo">Làm lại, đảo đáp án</button><button id="mix" aria-pressed="false">Đảo cả câu hỏi</button><button id="wrong">Làm lại câu sai</button></div>
+<div id="quiz"></div>
+</main>
+<script>
+// Mỗi dòng: câu hỏi | đáp án ĐÚNG | 3 đáp án sai
+const B1=`Đối tượng được miễn học môn học giáo dục quốc phòng - an ninh là học sinh, sinh viên:|Có bằng tốt nghiệp sỹ quan quân đội, công an|Thuộc lực lượng dân quân tự vệ thường trực|Bị ốm đau, tai nạn đang điều trị tại bệnh viện|Đã hoàn thành nghĩa vụ quân sự
+Cơ sở phương pháp luận chung nhất của việc nghiên cứu giáo dục quốc phòng, an ninh là:|Học thuyết Mác - Lênin và tư tưởng Hồ Chí Minh|Triết học Mác - Lênin và tư tưởng Hồ Chí Minh|Chủ nghĩa Mác - Lênin và tư tưởng quân sự Hồ Chí Minh|Tư tưởng Hồ Chí Minh và đường lối, quan điểm của Đảng
+Nội dung giáo dục quốc phòng - an ninh học phần II là những vấn đề cơ bản về công tác:|Quốc phòng và an ninh|Xây dựng nền quốc phòng|Xây dựng nền an ninh|Phòng thủ quốc gia
+Đối tượng được tạm hoãn môn học giáo dục quốc phòng - an ninh là học sinh, sinh viên:|Bị ốm đau, tai nạn, thai sản|Thuộc dân quân cơ động của địa phương|Thuộc lực lượng tự vệ của cơ quan|Đã tham gia nghĩa vụ quân sự
+Phương pháp được sử dụng để nghiên cứu giáo dục quốc phòng - an ninh:|Phương pháp nghiên cứu lý thuyết|Phương pháp nghiên cứu tổng hợp|Phương pháp nghiên cứu giả thuyết|Phương pháp nghiên cứu thực tế
+Các quan điểm của Đảng về xây dựng lực lượng vũ trang nhân dân, tiến hành chiến tranh nhân dân đều có tính kế thừa và phát triển những truyền thống:|Quân sự độc đáo của dân tộc|Dựng nước, giữ nước của ông cha|Đoàn kết toàn dân đánh giặc|Tinh thần yêu nước nồng nàn
+Trong nghiên cứu lĩnh hội các kiến thức, kỹ năng quốc phòng, an ninh, cần sử dụng kết hợp phương pháp dạy học:|Lý thuyết và thực hành|Lý luận và thực tiễn|Học tập và rèn luyện|Kỹ thuật và chiến thuật
+Chứng chỉ giáo dục quốc phòng - an ninh là một trong những điều kiện để:|Xét tốt nghiệp cao đẳng, đại học|Xét cấp học bổng cho sinh viên|Tính điểm trung bình các môn học|Xếp loại học lực của sinh viên
+Cơ sở lý luận để Đảng ta đề ra chủ trương, đường lối chiến lược xây dựng nền quốc phòng toàn dân, xây dựng lực lượng vũ trang nhân dân và tiến hành chiến tranh bảo vệ Tổ quốc là học thuyết Mác – Lênin, tư tưởng Hồ Chí Minh về:|Chiến tranh, quân đội và bảo vệ Tổ quốc|Đấu tranh giành và giữ chính quyền|Vấn đề giai cấp và đấu tranh giai cấp|Cách mạng và giải phóng dân tộc
+Nội dung giáo dục quốc phòng - an ninh học phần I là những vấn đề cơ bản về đường lối:|Quốc phòng và an ninh của Đảng cộng sản Việt Nam|Cách mạng của Đảng|Chiến lược quân sự của Đảng|Quân sự của Đảng`;
+const B2=`Tư tưởng Hồ Chí Minh xác định mục tiêu bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa là:|Độc lập dân tộc và chủ nghĩa xã hội|Tự do độc lập và chủ nghĩa xã hội|Chống xâm lược, bảo vệ Tổ quốc|Độc lập tự do, thống nhất đất nước
+Lênin xác định nguyên tắc đoàn kết quân dân trong xây dựng quân đội:|Đoàn kết thống nhất quân đội với nhân dân|Đoàn kết nhất trí nhân dân với quân đội|Nhất trí quân dân với lực lượng tiến bộ thế giới|Gắn bó Hồng quân với nhân dân lao động
+Nguồn gốc trực tiếp nảy sinh chiến tranh theo quan điểm chủ nghĩa Mác - Lênin là:|Nguồn gốc xã hội|Nguồn gốc chính trị|Nguồn gốc mâu thuẫn|Nguồn gốc giai cấp
+Hồ Chí Minh khẳng định sự ra đời của quân đội nhân dân Việt Nam là một:|Tất yếu có tính quy luật trong đấu tranh giai cấp, đấu tranh dân tộc ở Việt Nam|Hiện tượng ngẫu nhiên trong quá trình cách mạng, giải phóng dân tộc Việt Nam|Hiện tượng tự phát do đòi hỏi cấp thiết của chiến tranh cách mạng ở Việt Nam|Sự kiện trong lịch sử chống giặc ngoại xâm dựng nước và giữ nước ở Việt Nam
+Để thực hiện nguyên tắc lãnh đạo tuyệt đối, trực tiếp về mọi mặt của Đảng đối với quân đội nhân dân Việt Nam, Đảng phải hướng dẫn, giám sát các đơn vị thực hiện:|Công tác Đảng, công tác chính trị|Giáo dục tư tưởng, đạo đức, lối sống|Giáo dục chính trị, tư tưởng, văn hóa|Công tác Đảng, công tác tư tưởng
+Đối với quân đội nhân dân Việt Nam, hình ảnh “Bộ đội Cụ Hồ” là một mẫu hình mới của:|Con người mới xã hội chủ nghĩa trong quân đội kiểu mới|Chiến sỹ xã hội chủ nghĩa trong quân đội nhân dân kiểu mới|Người công dân anh dũng trong dân tộc anh hùng|Công dân xã hội chủ nghĩa trong quân đội nhân dân
+Thái độ của chúng ta đối với chiến tranh là:|Ủng hộ chiến tranh chính nghĩa, phản đối chiến tranh phi nghĩa|Phản đối chiến tranh phản cách mạng, ủng hộ chiến tranh cách mạng|Ủng hộ chiến tranh chống áp bức, phản đối chiến tranh xâm lược|Phản đối chiến tranh quân sự, ủng hộ chiến tranh giải phóng
+Quân đội nhân dân Việt Nam mang bản chất:|Giai cấp công nhân|Của người nông dân|Nhân dân lao động|Giai cấp công, nông
+Chủ nghĩa Mác - Lênin đã chứng minh một cách khoa học về nguồn gốc ra đời của quân đội, vì vậy quân đội chỉ mất đi khi:|Giai cấp, nhà nước và những điều kiện sinh ra nó tiêu vong|Không còn đối kháng, không còn chiến tranh và nghèo đói|Xã hội hoàn toàn dân chủ, không còn nhà nước thống trị|Không còn nghèo đói, lạc hậu; áp bức, bóc lột bị tiêu vong
+Quan điểm của chủ nghĩa Mác - Lênin khẳng định chiến tranh xuất hiện từ khi:|Xuất hiện chế độ chiếm hữu tư nhân về tư liệu sản xuất|Loài người xuất hiện mâu thuẫn trong quá trình sản xuất|Thế giới xuất hiện các tôn giáo và mâu thuẫn trong xã hội|Xuất hiện và tồn tại mâu thuẫn giữa các tập đoàn người
+Chức năng cơ bản của quân đội đế quốc là phương tiện quân sự chủ yếu để đạt mục đích chính trị:|Tiến hành chiến tranh xâm lược và duy trì quyền thống trị|Phát động chiến tranh xâm lược các nước, thống trị thế giới|Thực hiện chiến tranh xâm lược và thống trị các nước khác|Tiến hành xâm lược, thôn tính các nước, làm bá chủ toàn cầu
+Yếu tố quan trọng nhất để tạo nên sức mạnh bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa:|Đại đoàn kết toàn dân tộc|Cả nước cùng đồng lòng|Tất cả các dân tộc đoàn kết|Cả nước cùng chung sức
+Theo quan điểm chủ nghĩa Mác - Lênin, bảo vệ Tổ quốc xã hội chủ nghĩa là phải tăng cường:|Tiềm lực quốc phòng gắn với phát triển kinh tế xã hội|Xây dựng quân đội gắn với phát triển kinh tế xã hội|Thế trận quốc phòng gắn với các chính sách xã hội|Xây dựng quân đội gắn với hợp tác kinh tế quốc tế
+Bản chất của chiến tranh theo quan điểm của chủ nghĩa Mác - Lênin là:|Sự tiếp tục của chính trị bằng biện pháp bạo lực|Kế tục mục tiêu chính trị bằng nhiều thủ đoạn|Biện pháp bạo lực gắn liền với thủ đoạn chính trị|Thủ đoạn để đạt được mục tiêu chính trị
+Tư tưởng Hồ Chí Minh về lãnh đạo sự nghiệp bảo vệ Tổ quốc xã hội chủ nghĩa là Đảng Cộng sản Việt Nam:|Lãnh đạo sự nghiệp bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa|Kêu gọi mọi tầng lớp nhân dân đứng lên bảo vệ Tổ quốc|Chỉ đạo sự nghiệp bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa|Chỉ huy sự nghiệp bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa
+Trong cuộc kháng chiến chống Mỹ, Chủ tịch Hồ Chí Minh đã nói: chiến tranh có thể kéo dài:|5 năm, 10 năm, 20 năm hoặc lâu hơn nữa|10 năm, 20 năm, 30 năm hoặc lâu hơn nữa|5 năm, 10 năm, 15 năm hoặc lâu hơn nữa|10 năm, 15 năm, 25 năm hoặc lâu hơn nữa
+Quan điểm của chủ nghĩa Mác - Lênin khẳng định một trong những nguồn gốc xuất hiện và tồn tại của chiến tranh là sự xuất hiện và tồn tại:|Của giai cấp và đối kháng giai cấp|Của các tôn giáo và tín ngưỡng|Mâu thuẫn giữa các dân tộc|Mâu thuẫn của các tập đoàn người
+Chế độ tư hữu về tư liệu sản xuất và sự phân chia xã hội thành giai cấp đối kháng là:|Nguồn gốc ra đời của quân đội|Nguồn gốc ra đời của chế độ xã hội|Cơ sở sinh ra lực lượng vũ trang|Cơ sở hình thành nên sự thống trị
+Nhân tố quyết định bản chất giai cấp của quân đội nhân dân Việt Nam là:|Đảng Cộng sản Việt Nam|Đường lối cách mạng Việt Nam|Chế độ xã hội chủ nghĩa|Tư tưởng Hồ Chí Minh
+Chủ tịch Hồ Chí Minh đã chỉ rõ tính chất xã hội của chiến tranh là:|Chiến tranh chính nghĩa và chiến tranh phi nghĩa|Chiến tranh đi ngược lại lịch sử phát triển của loài người|Chiến tranh cách mạng và chiến tranh phản cách mạng|Chiến tranh là hiện tượng lịch sử của xã hội loài người
+Theo quan điểm của chủ nghĩa Mác - Lênin, chiến tranh là một hiện tượng:|Chính trị - xã hội|Lịch sử - xã hội|Lịch sử - tự nhiên|Tự nhiên - xã hội
+Vai trò lãnh đạo sự nghiệp bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa thuộc về:|Đảng cộng sản Việt Nam|Quần chúng nhân dân lao động|Hệ thống chính trị trong xã hội|Các đoàn thể, tổ chức chính trị
+Quan hệ của chính trị đối với chiến tranh:|Chính trị chi phối và quyết định toàn bộ tiến trình và kết cục của chiến tranh|Chính trị chi phối toàn bộ nhưng không làm gián đoạn quá trình chiến tranh|Chính trị là một bộ phận quyết định mục tiêu của toàn bộ cuộc chiến tranh|Chính trị chi phối toàn bộ quá trình và quyết định một thời đoạn của chiến tranh
+Nói của Lênin “giành chính quyền đã khó, nhưng giữ được chính quyền còn khó khăn hơn” thể hiện quan điểm về:|Bảo vệ Tổ quốc xã hội chủ nghĩa|Giữ gìn Tổ quốc xã hội chủ nghĩa|Củng cố chính quyền xô viết|Xây dựng Tổ quốc xã hội chủ nghĩa
+Nguồn gốc sâu xa nảy sinh chiến tranh theo quan điểm chủ nghĩa Mác - Lênin là:|Nguồn gốc kinh tế|Nguồn gốc giai cấp|Nguồn gốc xã hội|Nguồn gốc chính trị`;
+const B3=`Việc tạo ra sức mạnh quốc phòng, an ninh không chỉ ở sức mạnh quân sự, an ninh mà phải huy động được:|Sức mạnh của toàn dân về mọi mặt|Sức mạnh tinh thần của mọi người|Sức mạnh vật chất của toàn xã hội|Sức mạnh của các cấp, các ngành
+Hai nhiệm vụ chiến lược của cách mạng Việt Nam hiện nay là:|Xây dựng chủ nghĩa xã hội và bảo vệ Tổ quốc xã hội chủ nghĩa|Bảo vệ tổ quốc xã hội chủ nghĩa và xây dựng chủ nghĩa xã hội|Bảo vệ độc lập dân tộc và xây dựng thành công chủ nghĩa xã hội|Xây dựng phát triển kinh tế và bảo vệ vững chắc độc lập dân tộc
+Để xây dựng nền quốc phòng toàn dân, an ninh nhân dân hiện nay, chúng ta phải:|Thường xuyên thực hiện giáo dục quốc phòng, an ninh|Thường xuyên giáo dục ý thức trách nhiệm của mọi người|Phát huy vai trò của các cơ quan đoàn thể và của công dân|Tăng cường vai trò của các tổ chức quần chúng
+“Nền quốc phòng toàn dân, an ninh nhân dân được xây dựng toàn diện và từng bước hiện đại” là một trong những nội dung của:|Đặc trưng nền quốc phòng toàn dân, an ninh nhân dân|Mục đích xây dựng nền quốc phòng toàn dân, an ninh nhân dân|Đặc điểm nền quốc phòng toàn dân, an ninh nhân dân|Nhiệm vụ xây dựng nền quốc phòng toàn dân, an ninh nhân dân
+Để thường xuyên thực hiện giáo dục quốc phòng - an ninh có hiệu quả, chúng ta phải:|Vận dụng nhiều hình thức, phương pháp giáo dục, tuyên truyền|Kết hợp tổ chức giáo dục với tuyên truyền khắp mọi nơi, mọi lúc|Tổ chức nhiều lớp học cho các đối tượng, tầng lớp nhân dân|Vận dụng đa dạng, phong phú các hình thức tuyên truyền giáo dục
+Tiềm lực kinh tế trong nội dung xây dựng tiềm lực quốc phòng toàn dân, an ninh nhân dân là điều kiện:|Tạo sức mạnh vật chất cho nền quốc phòng toàn dân, an ninh nhân dân|Để phát triển nền quốc phòng toàn dân, an ninh nhân dân hiện đại|Vật chất bảo đảm cho xây dựng lực lượng vũ trang và thế trận quốc phòng|Tạo nên thế trận chiến tranh toàn dân và trận địa an ninh nhân dân
+Nhân tố cơ bản tạo nên sức mạnh của quốc phòng, an ninh là:|Tiềm lực chính trị tinh thần|Vai trò lãnh đạo của Đảng|Tiềm lực kinh tế|Đại đoàn kết toàn dân tộc
+Một trong những đặc trưng của nền quốc phòng toàn dân, an ninh nhân dân là nền quốc phòng, an ninh:|Vì dân, của dân và do nhân dân tiến hành|Mang tính giai cấp, nhân dân sâu sắc|Bảo vệ quyền và lợi ích của nhân dân|Do nhân dân xây dựng, mang tính nhân dân sâu sắc
+Lực lượng quốc phòng, an ninh của nền quốc phòng toàn dân, an ninh nhân dân gồm có:|Lực lượng toàn dân và lực lượng vũ trang nhân dân|Lực lượng toàn dân và lực lượng dự bị động viên|Lực lượng chính trị và lực lượng quân sự, công an|Lực lượng quân đội nhân dân và công an nhân dân
+Xây dựng nền quốc phòng toàn dân, an ninh nhân dân vững mạnh là tạo ra sức mạnh để:|Ngăn ngừa, đẩy lùi, đánh bại mọi âm mưu, hành động xâm hại đến mục tiêu trong sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa|Đẩy mạnh sự nghiệp công nghiệp hóa, hiện đại hóa đất nước, chống lại mọi kẻ thù xâm lược bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa|Gìn giữ hòa bình, hội nhập thế giới thực hiện thắng lợi mọi mục tiêu, nhiệm vụ của sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa|Đánh bại mọi kẻ thù xâm lược, tạo môi trường thuận lợi cho sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa
+Nhiệm vụ cơ bản xây dựng nền quốc phòng toàn dân, an ninh nhân dân là:|Xây dựng lực lượng quốc phòng, an ninh đáp ứng yêu cầu bảo vệ vững chắc Tổ quốc|Gắn kết chặt chẽ các thành phần kinh tế với các thành phần quốc phòng, an ninh|Chuẩn bị cho Tổ quốc đối phó thành công với các tình huống, lực lượng xâm hại|Xây dựng lực lượng quân sự, an ninh vững mạnh chuẩn bị cho chiến tranh
+Tính cơ động của nền kinh tế đất nước trong mọi điều kiện hoàn cảnh là nội dung của xây dựng:|Tiềm lực kinh tế của nền quốc phòng toàn dân, an ninh nhân dân|Sức mạnh kinh tế của nền quốc phòng toàn dân, an ninh nhân dân|Điều kiện kinh tế của đất nước trong điều kiện chiến tranh|Khả năng kinh tế của đất nước khi tiến hành chiến tranh xảy ra
+Về vị trí của nền quốc phòng toàn dân, an ninh nhân dân, Đảng ta khẳng định: luôn luôn coi trọng quốc phòng, an ninh coi đó là:|Nhiệm vụ chiến lược|Nhiệm vụ quan trọng|Nhiệm vụ trọng tâm|Nhiệm vụ hàng đầu
+Trong xây dựng tiềm lực quốc phòng, an ninh, tiềm lực tạo sức mạnh vật chất cho nền quốc phòng toàn dân, an ninh nhân dân là:|Tiềm lực kinh tế|Tiềm lực chính trị|Tiềm lực khoa học|Tiềm lực quân sự
+“Số lượng, chất lượng đội ngũ cán bộ khoa học kỹ thuật, cơ sở vật chất kỹ thuật có thể huy động phục vụ cho quốc phòng, an ninh và năng lực ứng dụng kết quả nghiên cứu khoa học có thể đáp ứng nhu cầu quốc phòng, an ninh” là nội dung biểu hiện của:|Tiềm lực khoa học, công nghệ của nền quốc phòng toàn dân, an ninh nhân dân|Tiềm lực kinh tế, xã hội của nền quốc phòng toàn dân, an ninh nhân dân|Tiềm lực khoa học quân sự của nền quốc phòng toàn dân, an ninh nhân dân|Tiềm lực kỹ thuật quân sự của nền quốc phòng toàn dân, an ninh nhân dân
+Thế trận quốc phòng, an ninh là:|Sự tổ chức, bố trí lực lượng, tiềm lực mọi mặt của đất nước và của toàn dân trên toàn bộ lãnh thổ theo yêu cầu của quốc phòng, an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa|Sự sắp xếp, bố trí lực lượng, phương tiện, cơ sở vật chất, tài chính trên phạm vi cả nước theo yêu cầu của chiến tranh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa|Sự chuẩn bị toàn diện mọi mặt của đất nước từ trung ương đến các địa phương trên phạm vi cả nước đáp ứng yêu cầu phòng thủ, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa|Sự chuẩn bị đầy đủ nhân lực, vật lực, tài chính, triển khai bố trí lực lượng, tổ chức phòng thủ dân sự theo yêu cầu của nhiệm vụ bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa
+“Nền quốc phòng toàn dân, an ninh nhân dân chỉ có mục đích duy nhất là tự vệ chính đáng” là nội dung của:|Đặc trưng nền quốc phòng toàn dân, an ninh nhân dân|Vị trí nền quốc phòng toàn dân, an ninh nhân dân|Khái niệm nền quốc phòng toàn dân, an ninh nhân dân|Đặc điểm nền quốc phòng toàn dân, an ninh nhân dân
+Mục đích xây dựng nền quốc phòng toàn dân, an ninh nhân dân vững mạnh là để:|Tạo thế chủ động cho sự nghiệp xây dựng và bảo vệ Tổ quốc|Tạo ra cơ sở vật chất, nâng cao đời sống cho lực lượng vũ trang|Tạo ra tiềm lực quân sự để phòng thủ, bảo vệ vững chắc Tổ quốc|Tạo được môi trường hòa bình để triển kinh tế đất nước`;
+const ALL=[B1,B2,B3].flatMap((t,b)=>t.split('\n').map((l,i)=>{const [q,...o]=l.split('|');return{b:b+1,n:i+1,q,o}}));
+const $=id=>document.getElementById(id);
+let set=1,list=[],done=0,right=0,missed=[],mix=false;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function status(){$('score').textContent=`Đã làm ${done}/${list.length}, đúng ${right}`+(done===list.length?`. Điểm: ${(right/list.length*10).toFixed(1)}/10`:'')}
+function start(items){
+  list=items||ALL.filter(x=>!set||x.b===set);if(mix)list=shuffle(list);
+  done=right=0;missed=[];$('quiz').textContent='';
+  for(const x of list){
+    const s=document.createElement('section'),p=document.createElement('p');
+    p.textContent=`Bài ${x.b}, câu ${x.n}. ${x.q}`;s.append(p);
+    shuffle(x.o).forEach((t,i)=>{
+      const btn=document.createElement('button');btn.textContent='ABCD'[i]+'. '+t;btn.ok=t===x.o[0];
+      btn.onclick=()=>{
+        s.querySelectorAll('button').forEach(k=>{k.disabled=true;if(k.ok){k.className='ok';k.textContent+=' ✓'}});
+        done++;if(btn.ok)right++;else{btn.className='no';btn.textContent+=' ✗';missed.push(x)}
+        status();
+      };
+      s.append(btn);
+    });
+    $('quiz').append(s);
+  }
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===set));
+  status();window.scrollTo(0,0);
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{set=+b.dataset.s;start()});
+$('redo').onclick=()=>start();
+$('mix').onclick=e=>{mix=!mix;e.target.setAttribute('aria-pressed',mix);start()};
+$('wrong').onclick=()=>{if(missed.length)start([...missed]);else $('score').textContent='Chưa có câu sai để làm lại.'};
+start();
+</script>
+</body>
+</html>
